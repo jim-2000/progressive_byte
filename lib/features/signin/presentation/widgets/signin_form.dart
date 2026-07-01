@@ -31,7 +31,7 @@ class _SigninFormState extends State<SigninForm> {
     if (!_formKey.currentState!.validate()) return;
     setState(() => _isLoading = true);
     Future.delayed(const Duration(milliseconds: 600), () {
-      if (mounted) context.goNamed(RouteHelper.homeScreen);
+      if (mounted) context.goNamed(RouteHelper.dashboardScreen);
     });
   }
 

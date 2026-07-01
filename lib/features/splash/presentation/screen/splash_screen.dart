@@ -25,7 +25,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
 
     _controller.forward();
     Future.delayed(const Duration(milliseconds: 2200), () {
-      if (mounted) context.goNamed(RouteHelper.profileScreen);
+      if (mounted) context.goNamed(RouteHelper.dashboardScreen);
     });
   }
 

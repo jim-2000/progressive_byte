@@ -1,10 +1,17 @@
+import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
+import 'package:progressive_byte/components/app_bar.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return const Placeholder();
+    return Scaffold(
+      appBar: CustomAppBar(
+        title: "My Tasks",
+        subtitle: "Monday, Jun 15",
+      ),
+    );
   }
 }
