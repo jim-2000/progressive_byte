@@ -9,8 +9,9 @@ class ThemeSwitcherTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isLight = Theme.of(context).brightness == Brightness.light;
     final isDark = context.watch<ThemeCubit>().state == ThemeMode.dark;
+    final isLight = Theme.of(context).brightness == Brightness.light;
+
     return ListTile(
       leading: Container(
         width: 36,
@@ -23,6 +24,14 @@ class ThemeSwitcherTile extends StatelessWidget {
       trailing: Switch(
         value: isDark,
         onChanged: (_) => context.read<ThemeCubit>().toggleTheme(),
+        activeThumbColor: Theme.of(context).colorScheme.onPrimary,
+        inactiveThumbColor: Colors.white,
+        trackOutlineColor: WidgetStateProperty.resolveWith<Color?>((Set<WidgetState> states) {
+          if (states.contains(WidgetState.selected)) {
+            return BrandColors.primary;
+          }
+          return Colors.grey.shade400;
+        }),
       ),
     );
   }

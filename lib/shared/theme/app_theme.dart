@@ -11,6 +11,7 @@ class AppTheme {
 
     final background = isLight ? LightColors.background : DarkColors.background;
     final surface = isLight ? LightColors.surface : DarkColors.surface;
+    final card = isLight ? LightColors.card : DarkColors.card;
     final surfaceAlt = isLight ? LightColors.surfaceAlt : DarkColors.surfaceAlt;
     final textPrimary = isLight ? LightColors.textPrimary : DarkColors.textPrimary;
     final textSecondary = isLight ? LightColors.textSecondary : DarkColors.textSecondary;
@@ -19,7 +20,7 @@ class AppTheme {
 
     final scheme = ColorScheme(brightness: b, primary: BrandColors.primary, onPrimary: Colors.white, secondary: BrandColors.accentMint, onSecondary: Colors.black, surface: surface, onSurface: textPrimary, error: error, onError: Colors.white);
 
-    final textTheme = _textTheme(textPrimary, textSecondary);
+    final textTheme = _textTheme(textPrimary, textSecondary, isLight);
 
     return ThemeData(
       useMaterial3: true,
@@ -30,7 +31,7 @@ class AppTheme {
       dividerColor: border,
       appBarTheme: AppBarTheme(backgroundColor: background, foregroundColor: textPrimary, elevation: 0, centerTitle: false, titleTextStyle: textTheme.titleLarge),
       cardTheme: CardThemeData(
-        color: surface,
+        color: card,
         elevation: 1.5,
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
@@ -91,13 +92,13 @@ class AppTheme {
     );
   }
 
-  static TextTheme _textTheme(Color primary, Color secondary) {
+  static TextTheme _textTheme(Color primary, Color secondary, bool isLight) {
     return TextTheme(
       headlineMedium: TextStyle(fontSize: 24, fontWeight: FontWeight.w700, color: primary),
       titleLarge: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: primary),
       titleMedium: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: primary),
       bodyLarge: TextStyle(fontSize: 15, color: primary),
-      bodyMedium: TextStyle(fontSize: 14, color: primary),
+      bodyMedium: TextStyle(fontSize: 14, color: isLight ? LightColors.grey : DarkColors.grey),
       bodySmall: TextStyle(fontSize: 12, color: secondary),
       labelLarge: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: primary),
     );
