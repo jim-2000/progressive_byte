@@ -31,10 +31,10 @@ class AppTheme {
       appBarTheme: AppBarTheme(backgroundColor: background, foregroundColor: textPrimary, elevation: 0, centerTitle: false, titleTextStyle: textTheme.titleLarge),
       cardTheme: CardThemeData(
         color: surface,
-        elevation: 0,
+        elevation: 1.5,
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppRadius.md),
+          borderRadius: BorderRadius.circular(AppRadius.lg),
           side: BorderSide(color: border),
         ),
       ),
@@ -79,8 +79,15 @@ class AppTheme {
         ),
       ),
       switchTheme: SwitchThemeData(thumbColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? Colors.white : null), trackColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? BrandColors.primary : (isLight ? LightColors.border : DarkColors.border))),
-      bottomNavigationBarTheme: BottomNavigationBarThemeData(backgroundColor: surface, selectedItemColor: BrandColors.primary, unselectedItemColor: textSecondary, type: BottomNavigationBarType.fixed, elevation: 0),
+      bottomNavigationBarTheme: BottomNavigationBarThemeData(
+        backgroundColor: surface,
+        selectedItemColor: BrandColors.primary,
+        unselectedItemColor: textSecondary,
+        type: BottomNavigationBarType.fixed,
+        elevation: 0,
+      ),
       floatingActionButtonTheme: const FloatingActionButtonThemeData(backgroundColor: BrandColors.primary, foregroundColor: Colors.white),
+      dividerTheme: DividerThemeData(color: isLight ? LightColors.divider : DarkColors.divider, thickness: 1, space: 0),
     );
   }
 
