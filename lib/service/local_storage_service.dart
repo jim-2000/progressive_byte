@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:hive_flutter/hive_flutter.dart';
+import 'package:progressive_byte/service/local_storage_key.dart';
 
 class LocalStorageService {
   static const String _settingsBoxName = 'settings';
@@ -26,4 +27,8 @@ class LocalStorageService {
   String? getString(String key) => _box.get(key) as String?;
 
   Future<void> remove(String key) => _box.delete(key);
+  //
+  String getToken() {
+    return _box.get(LocalStorageKey.accessToken) as String? ?? '';
+  }
 }

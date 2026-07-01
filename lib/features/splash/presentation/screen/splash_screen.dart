@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:progressive_byte/core/di/service_locator.dart';
+import 'package:progressive_byte/features/auth/domain/repositories/auth_repository.dart';
 import 'package:progressive_byte/router/route_helper.dart';
 import 'package:progressive_byte/shared/theme/app_colors.dart';
 import 'package:progressive_byte/shared/theme/app_dimens.dart';
@@ -24,9 +26,17 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
     _opacity = Tween<double>(begin: 0.0, end: 1.0).animate(CurvedAnimation(parent: _controller, curve: const Interval(0.0, 0.6, curve: Curves.easeIn)));
 
     _controller.forward();
-    Future.delayed(const Duration(milliseconds: 2200), () {
-      if (mounted) context.goNamed(RouteHelper.dashboardScreen);
-    });
+    Future.delayed(const Duration(milliseconds: 2200), checkNGotoNext);
+  }
+
+  void checkNGotoNext() {
+    if (!mounted) return;
+    final isAuthenticated = getIt<AuthRepository>().isAuthenticated;
+    if (isAuthenticated) {
+      context.goNamed(RouteHelper.dashboardScreen);
+    } else {
+      context.goNamed(RouteHelper.signinScreen);
+    }
   }
 
   @override

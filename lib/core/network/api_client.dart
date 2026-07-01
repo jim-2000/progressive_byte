@@ -3,13 +3,24 @@ import 'package:dio/dio.dart';
 import 'package:progressive_byte/core/constants/api_url.dart';
 import 'package:progressive_byte/core/network/interceptor/api_logger_interceptor.dart';
 import 'package:progressive_byte/core/network/response/api_response.dart';
+import 'package:progressive_byte/core/utils/logger.dart';
 import 'package:progressive_byte/env.dart';
+import 'package:progressive_byte/service/local_storage_service.dart';
 
 class ApiClient {
+  final LocalStorageService localStorageService;
   final Dio _dio;
 
-  ApiClient({String baseUrl = ApiUrl.baseUrl}) : _dio = Dio() {
-    _dio.options = BaseOptions(baseUrl: baseUrl, connectTimeout: const Duration(seconds: 30), receiveTimeout: const Duration(seconds: 30), headers: {'Content-Type': 'application/json'});
+  ApiClient({required this.localStorageService, String baseUrl = ApiUrl.baseUrl}) : _dio = Dio() {
+    _dio.options = BaseOptions(
+      baseUrl: baseUrl,
+      connectTimeout: const Duration(seconds: 30),
+      receiveTimeout: const Duration(seconds: 30),
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer ${localStorageService.getToken()}',
+      },
+    );
 
     if (Environment.DEV_MODE) {
       _dio.interceptors.add(ApiLoggerInterceptor());
@@ -20,6 +31,20 @@ class ApiClient {
   Future<ApiResponse> get(String path, {Map<String, dynamic>? queryParameters}) async {
     try {
       final response = await _dio.get(path, queryParameters: queryParameters);
+      return ApiResponse.success(response.data, statusCode: response.statusCode);
+    } on DioException catch (e) {
+      final errorMessage = _handleError(e);
+      return ApiResponse.failure(errorMessage, statusCode: e.response?.statusCode);
+    } catch (e) {
+      return ApiResponse.failure("Unexpected error: $e");
+    }
+  }
+
+  /// POST method
+  Future<ApiResponse> post(String path, {Map<String, dynamic>? body}) async {
+    try {
+      final response = await _dio.post(path, data: body);
+      printW('POST $path - Response: ${response.data}');
       return ApiResponse.success(response.data, statusCode: response.statusCode);
     } on DioException catch (e) {
       final errorMessage = _handleError(e);
@@ -47,9 +72,9 @@ class ApiClient {
         errorMessage = "Response timeout. Please try again later.";
         break;
       case DioExceptionType.badResponse:
-        final statusCode = e.response?.statusCode;
-        final serverMessage = e.response?.data['message'] ?? e.message;
-        errorMessage = "Server error ($statusCode): $serverMessage";
+        final data = e.response?.data;
+        final serverMessage = (data is Map ? (data['error']?['message'] ?? data['message']) : null) ?? e.message ?? 'Unknown error';
+        errorMessage = serverMessage;
         break;
       case DioExceptionType.cancel:
         errorMessage = "Request was cancelled.";

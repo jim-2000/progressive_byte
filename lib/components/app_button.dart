@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:progressive_byte/shared/theme/app_colors.dart';
 
-/// Global primary button with a built-in loading state.
 class AppButton extends StatelessWidget {
   final String label;
   final VoidCallback? onPressed;
@@ -12,7 +12,27 @@ class AppButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return ElevatedButton(
       onPressed: isLoading ? null : onPressed,
-      child: isLoading ? const SizedBox(height: 22, width: 22, child: CircularProgressIndicator(strokeWidth: 2.5, color: Colors.white)) : Text(label),
+      style: isLoading
+          ? ElevatedButton.styleFrom(
+              disabledBackgroundColor: BrandColors.primary,
+              disabledForegroundColor: Colors.white,
+            )
+          : null,
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          if (isLoading) ...[
+            const SizedBox(
+              height: 20,
+              width: 20,
+              child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+            ),
+            const SizedBox(width: 10),
+          ],
+          Text(label),
+        ],
+      ),
     );
   }
 }
