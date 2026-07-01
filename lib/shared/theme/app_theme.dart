@@ -99,7 +99,7 @@ class AppTheme {
       titleMedium: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: primary),
       bodyLarge: TextStyle(fontSize: 15, color: primary),
       bodyMedium: TextStyle(fontSize: 14, color: isLight ? LightColors.grey : DarkColors.grey),
-      bodySmall: TextStyle(fontSize: 12, color: secondary),
+      bodySmall: TextStyle(fontSize: 12, color: isLight ? LightColors.grey : DarkColors.grey),
       labelLarge: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: primary),
     );
   }

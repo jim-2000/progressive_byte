@@ -63,10 +63,10 @@ class _SignupLink extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Text("Don't have an account? ", style: Theme.of(context).textTheme.bodySmall),
+        Text("Don't have an account? ", style: Theme.of(context).textTheme.bodyMedium),
         GestureDetector(
           onTap: () => context.goNamed(RouteHelper.signupScreen),
-          child: const Text('Sign up', style: TextStyle(color: BrandColors.primary, fontWeight: FontWeight.w600)),
+          child: const Text('Register', style: TextStyle(color: BrandColors.primary, fontWeight: FontWeight.w600)),
         ),
       ],
     );

@@ -1,5 +1,4 @@
 class ApiUrl {
-  // TODO: replace with the base URL from the provided Postman collection.
   static const baseUrl = 'https://todo.progressivebyte.com';
   // auth
   static const register = '/api/v1/auth/register';

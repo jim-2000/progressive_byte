@@ -32,7 +32,7 @@ class AuthHeader extends StatelessWidget {
         const SizedBox(height: AppSpacing.lg),
         Text(title, style: Theme.of(context).textTheme.headlineMedium, textAlign: TextAlign.center),
         const SizedBox(height: AppSpacing.xs),
-        Text(subtitle, style: Theme.of(context).textTheme.bodySmall, textAlign: TextAlign.center),
+        Text(subtitle, style: Theme.of(context).textTheme.bodyMedium, textAlign: TextAlign.center),
       ],
     );
   }

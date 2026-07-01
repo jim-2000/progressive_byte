@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:progressive_byte/shared/theme/app_colors.dart';
 import 'package:progressive_byte/shared/theme/app_dimens.dart';
 
 /// Global labeled text field used across forms (label above field + icon + optional password toggle).
@@ -33,10 +34,11 @@ class _AppTextFieldState extends State<AppTextField> {
 
   @override
   Widget build(BuildContext context) {
+    final isLight = Theme.of(context).brightness == Brightness.light;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(widget.label, style: Theme.of(context).textTheme.labelLarge),
+        Text(widget.label, style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600)),
         const SizedBox(height: AppSpacing.xs),
         TextFormField(
           controller: widget.controller,
@@ -46,8 +48,9 @@ class _AppTextFieldState extends State<AppTextField> {
           validator: widget.validator,
           decoration: InputDecoration(
             hintText: widget.hint,
-            prefixIcon: Icon(widget.prefixIcon, size: 20),
+            prefixIcon: Icon(widget.prefixIcon, size: 20, color: isLight ? LightColors.grey : DarkColors.grey),
             suffixIcon: widget.isPassword ? _VisibilityToggle(obscure: _obscure, onTap: () => setState(() => _obscure = !_obscure)) : null,
+            fillColor: Theme.of(context).cardColor,
           ),
         ),
       ],
