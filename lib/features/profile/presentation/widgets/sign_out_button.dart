@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:progressive_byte/shared/theme/app_dimens.dart';
+import 'package:progressive_byte/components/app_outlined_button.dart';
 
 class SignOutButton extends StatelessWidget {
   final VoidCallback onPressed;
@@ -8,18 +8,11 @@ class SignOutButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final error = Theme.of(context).colorScheme.error;
-    return OutlinedButton(
+    return AppOutlinedButton(
+      label: 'Sign out',
       onPressed: onPressed,
-      style: OutlinedButton.styleFrom(foregroundColor: error, side: BorderSide(color: error), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.lg))),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(Icons.logout, size: 18, color: error),
-          const SizedBox(width: AppSpacing.xs),
-          const Text('Sign out'),
-        ],
-      ),
+      icon: Icons.logout,
+      color: Theme.of(context).colorScheme.error,
     );
   }
 }

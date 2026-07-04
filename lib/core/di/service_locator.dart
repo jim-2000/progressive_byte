@@ -2,6 +2,7 @@ import 'package:get_it/get_it.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:progressive_byte/core/network/api_client.dart';
 import 'package:progressive_byte/core/services/connectivity_service.dart';
+import 'package:progressive_byte/core/services/geo_location_service.dart';
 import 'package:progressive_byte/features/auth/data/datasources/auth_local_data_source.dart';
 import 'package:progressive_byte/features/auth/data/datasources/auth_remote_data_source.dart';
 import 'package:progressive_byte/features/auth/data/repositories/auth_repository_impl.dart';
@@ -19,6 +20,14 @@ import 'package:progressive_byte/features/home/domain/usecases/get_tasks_usecase
 import 'package:progressive_byte/features/home/domain/usecases/sync_tasks_usecase.dart';
 import 'package:progressive_byte/features/home/domain/usecases/update_task_usecase.dart';
 import 'package:progressive_byte/features/home/presentation/bloc/task_bloc.dart';
+import 'package:progressive_byte/features/location/data/datasources/location_remote_data_source.dart';
+import 'package:progressive_byte/features/location/data/repositories/location_repository_impl.dart';
+import 'package:progressive_byte/features/location/domain/repositories/location_repository.dart';
+import 'package:progressive_byte/features/location/domain/usecases/add_location_usecase.dart';
+import 'package:progressive_byte/features/location/domain/usecases/delete_location_usecase.dart';
+import 'package:progressive_byte/features/location/domain/usecases/get_locations_usecase.dart';
+import 'package:progressive_byte/features/location/domain/usecases/update_location_usecase.dart';
+import 'package:progressive_byte/features/location/presentation/bloc/location_bloc.dart';
 import 'package:progressive_byte/features/theme/data/repositories/theme_repository_impl.dart';
 import 'package:progressive_byte/features/theme/domain/repositories/theme_repository.dart';
 import 'package:progressive_byte/features/theme/presentation/cubit/theme_cubit.dart';
@@ -59,8 +68,11 @@ class ServiceLocator {
           getIt<GetCachedUserUsecase>(),
         ));
 
-    // Tasks
+    // Services
     getIt.registerLazySingleton<ConnectivityService>(() => ConnectivityService());
+    getIt.registerLazySingleton<LocationService>(() => LocationService());
+
+    // Tasks
     getIt.registerLazySingleton<TaskLocalDataSource>(() => TaskLocalDataSourceImpl(getIt<LocalStorageService>()));
     getIt.registerLazySingleton<TaskRemoteDataSource>(() => TaskRemoteDataSourceImpl(getIt<ApiClient>()));
     getIt.registerLazySingleton<TaskRepository>(() => TaskRepositoryImpl(
@@ -77,6 +89,22 @@ class ServiceLocator {
           getIt<UpdateTaskUsecase>(),
           getIt<SyncTasksUsecase>(),
           getIt<ConnectivityService>(),
+        ));
+
+    // Locations
+    getIt.registerLazySingleton<LocationRemoteDataSource>(() => LocationRemoteDataSourceImpl(getIt<ApiClient>()));
+    getIt.registerLazySingleton<LocationRepository>(() => LocationRepositoryImpl(getIt<LocationRemoteDataSource>()));
+
+    getIt.registerLazySingleton<GetLocationsUsecase>(() => GetLocationsUsecase(getIt<LocationRepository>()));
+    getIt.registerLazySingleton<AddLocationUsecase>(() => AddLocationUsecase(getIt<LocationRepository>()));
+    getIt.registerLazySingleton<UpdateLocationUsecase>(() => UpdateLocationUsecase(getIt<LocationRepository>()));
+    getIt.registerLazySingleton<DeleteLocationUsecase>(() => DeleteLocationUsecase(getIt<LocationRepository>()));
+
+    getIt.registerLazySingleton<LocationBloc>(() => LocationBloc(
+          getIt<GetLocationsUsecase>(),
+          getIt<AddLocationUsecase>(),
+          getIt<UpdateLocationUsecase>(),
+          getIt<DeleteLocationUsecase>(),
         ));
   }
 }

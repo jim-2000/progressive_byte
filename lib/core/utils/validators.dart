@@ -20,4 +20,20 @@ class Validators {
     if (value!.length < 6) return 'Password must be at least 6 characters';
     return null;
   }
+
+  static String? latitude(String? value) {
+    final err = required(value, field: 'Latitude');
+    if (err != null) return err;
+    final d = double.tryParse(value!.trim());
+    if (d == null || d < -90 || d > 90) return 'Must be between -90 and 90';
+    return null;
+  }
+
+  static String? longitude(String? value) {
+    final err = required(value, field: 'Longitude');
+    if (err != null) return err;
+    final d = double.tryParse(value!.trim());
+    if (d == null || d < -180 || d > 180) return 'Must be between -180 and 180';
+    return null;
+  }
 }

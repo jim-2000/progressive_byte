@@ -52,6 +52,28 @@ class ApiClient {
     }
   }
 
+  Future<ApiResponse> put(String path, {Map<String, dynamic>? body}) async {
+    try {
+      final response = await _dio.put(path, data: body);
+      return ApiResponse.success(response.data, statusCode: response.statusCode);
+    } on DioException catch (e) {
+      return ApiResponse.failure(_handleError(e), statusCode: e.response?.statusCode);
+    } catch (e) {
+      return ApiResponse.failure('Unexpected error: $e');
+    }
+  }
+
+  Future<ApiResponse> delete(String path) async {
+    try {
+      final response = await _dio.delete(path);
+      return ApiResponse.success(response.data, statusCode: response.statusCode);
+    } on DioException catch (e) {
+      return ApiResponse.failure(_handleError(e), statusCode: e.response?.statusCode);
+    } catch (e) {
+      return ApiResponse.failure('Unexpected error: $e');
+    }
+  }
+
   Future<ApiResponse> post(String path, {Map<String, dynamic>? body}) async {
     try {
       final response = await _dio.post(path, data: body);

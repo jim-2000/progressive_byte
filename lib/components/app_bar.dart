@@ -4,8 +4,9 @@ import 'package:progressive_byte/shared/theme/app_colors.dart';
 class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   final String title;
   final String? subtitle;
+  final Widget? action;
   final double height;
-  const CustomAppBar({super.key, required this.title, this.subtitle, this.height = kToolbarHeight});
+  const CustomAppBar({super.key, required this.title, this.subtitle, this.action, this.height = kToolbarHeight});
 
   @override
   Size get preferredSize => Size.fromHeight(height);
@@ -31,6 +32,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
       ),
       titleTextStyle: Theme.of(context).textTheme.headlineMedium,
       automaticallyImplyLeading: false,
+      actions: action != null ? [action!, const SizedBox(width: 16)] : null,
     );
   }
 }
