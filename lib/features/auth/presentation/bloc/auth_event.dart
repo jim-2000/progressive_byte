@@ -3,6 +3,8 @@ abstract class AuthEvent {}
 // Dispatched on app start to restore cached user from local storage
 class AuthStarted extends AuthEvent {}
 
+class AuthRefresh extends AuthEvent {}
+
 class SigninSubmitted extends AuthEvent {
   final String email;
   final String password;

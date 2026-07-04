@@ -8,6 +8,7 @@ class ApiLoggerInterceptor extends Interceptor {
     printD(
       '[API REQUEST] ${options.method} $uri'
       '${options.queryParameters.isNotEmpty ? '\nquery: ${options.queryParameters}' : ''}'
+      '${options.headers.isNotEmpty ? '\nheaders: ${options.headers}' : ''}'
       '${options.data != null ? '\nbody: ${options.data}' : ''}',
     );
     handler.next(options);
@@ -31,6 +32,7 @@ class ApiLoggerInterceptor extends Interceptor {
       '\nmessage: ${err.message}'
       '${err.response?.data != null ? '\ndata: ${err.response?.data}' : ''}',
     );
+
     handler.next(err);
   }
 }

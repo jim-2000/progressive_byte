@@ -56,6 +56,10 @@ class TaskCard extends StatelessWidget {
                       const SizedBox(width: 4),
                       Text(todo.isCompleted ? 'Done ' : 'Due ', style: Theme.of(context).textTheme.bodySmall?.copyWith(color: isLight ? LightColors.grey : DarkColors.grey, fontWeight: FontWeight.w500)),
                       Text(todo.dueTime, style: Theme.of(context).textTheme.bodySmall?.copyWith(color: isLight ? LightColors.grey : DarkColors.grey, fontWeight: FontWeight.w500)),
+                      if (todo.isPendingSync) ...[
+                        const SizedBox(width: AppSpacing.xs),
+                        const Icon(Icons.cloud_off_outlined, size: 12, color: Colors.orange),
+                      ],
                       const SizedBox(width: AppSpacing.sm),
                       StatusPill(
                         todo.isCompleted ? (isLight ? LightColors.success : DarkColors.success) : (isLight ? LightColors.warning : DarkColors.warning),

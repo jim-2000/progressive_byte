@@ -1,6 +1,7 @@
 import 'package:get_it/get_it.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:progressive_byte/core/network/api_client.dart';
+import 'package:progressive_byte/core/services/connectivity_service.dart';
 import 'package:progressive_byte/features/auth/data/datasources/auth_local_data_source.dart';
 import 'package:progressive_byte/features/auth/data/datasources/auth_remote_data_source.dart';
 import 'package:progressive_byte/features/auth/data/repositories/auth_repository_impl.dart';
@@ -10,6 +11,14 @@ import 'package:progressive_byte/features/auth/domain/usecases/signin_usecase.da
 import 'package:progressive_byte/features/auth/domain/usecases/signout_usecase.dart';
 import 'package:progressive_byte/features/auth/domain/usecases/signup_usecase.dart';
 import 'package:progressive_byte/features/auth/presentation/bloc/auth_bloc.dart';
+import 'package:progressive_byte/features/home/data/datasources/task_local_data_source.dart';
+import 'package:progressive_byte/features/home/data/datasources/task_remote_data_source.dart';
+import 'package:progressive_byte/features/home/data/repositories/task_repository_impl.dart';
+import 'package:progressive_byte/features/home/domain/repositories/task_repository.dart';
+import 'package:progressive_byte/features/home/domain/usecases/get_tasks_usecase.dart';
+import 'package:progressive_byte/features/home/domain/usecases/sync_tasks_usecase.dart';
+import 'package:progressive_byte/features/home/domain/usecases/update_task_usecase.dart';
+import 'package:progressive_byte/features/home/presentation/bloc/task_bloc.dart';
 import 'package:progressive_byte/features/theme/data/repositories/theme_repository_impl.dart';
 import 'package:progressive_byte/features/theme/domain/repositories/theme_repository.dart';
 import 'package:progressive_byte/features/theme/presentation/cubit/theme_cubit.dart';
@@ -21,37 +30,53 @@ class ServiceLocator {
   static Future<void> init() async {
     await Hive.initFlutter();
 
-    // Core
     getIt.registerLazySingleton<LocalStorageService>(() => LocalStorageService());
-    getIt.registerLazySingleton<ApiClient>(() => ApiClient(localStorageService: getIt<LocalStorageService>()));
+
+    getIt.registerLazySingleton<AuthLocalDataSource>(() => AuthLocalDataSourceImpl(getIt<LocalStorageService>()));
+
+    getIt.registerLazySingleton<ApiClient>(() => ApiClient(
+          localDataSource: getIt<AuthLocalDataSource>(),
+          onSessionExpired: () => getIt<AuthBloc>().add(SignoutRequested()),
+        ));
 
     // Theme
     getIt.registerLazySingleton<ThemeRepository>(() => ThemeRepositoryImpl(getIt<LocalStorageService>()));
     getIt.registerLazySingleton<ThemeCubit>(() => ThemeCubit(getIt<ThemeRepository>()));
 
-    // Auth — data sources
-    getIt.registerLazySingleton<AuthLocalDataSource>(() => AuthLocalDataSourceImpl(getIt<LocalStorageService>()));
+    // Auth
     getIt.registerLazySingleton<AuthRemoteDataSource>(() => AuthRemoteDataSourceImpl(getIt<ApiClient>()));
+    getIt.registerLazySingleton<AuthRepository>(() => AuthRepositoryImpl(remote: getIt<AuthRemoteDataSource>(), local: getIt<AuthLocalDataSource>()));
 
-    // Auth — repository
-    getIt.registerLazySingleton<AuthRepository>(
-      () => AuthRepositoryImpl(remote: getIt<AuthRemoteDataSource>(), local: getIt<AuthLocalDataSource>()),
-    );
-
-    // Auth — use cases
     getIt.registerLazySingleton<SigninUsecase>(() => SigninUsecase(getIt<AuthRepository>()));
     getIt.registerLazySingleton<SignupUsecase>(() => SignupUsecase(getIt<AuthRepository>()));
     getIt.registerLazySingleton<SignoutUsecase>(() => SignoutUsecase(getIt<AuthRepository>()));
     getIt.registerLazySingleton<GetCachedUserUsecase>(() => GetCachedUserUsecase(getIt<AuthRepository>()));
 
-    // Auth — bloc (singleton so user data persists across all screens)
-    getIt.registerLazySingleton<AuthBloc>(
-      () => AuthBloc(
-        getIt<SigninUsecase>(),
-        getIt<SignupUsecase>(),
-        getIt<SignoutUsecase>(),
-        getIt<GetCachedUserUsecase>(),
-      ),
-    );
+    getIt.registerLazySingleton<AuthBloc>(() => AuthBloc(
+          getIt<SigninUsecase>(),
+          getIt<SignupUsecase>(),
+          getIt<SignoutUsecase>(),
+          getIt<GetCachedUserUsecase>(),
+        ));
+
+    // Tasks
+    getIt.registerLazySingleton<ConnectivityService>(() => ConnectivityService());
+    getIt.registerLazySingleton<TaskLocalDataSource>(() => TaskLocalDataSourceImpl(getIt<LocalStorageService>()));
+    getIt.registerLazySingleton<TaskRemoteDataSource>(() => TaskRemoteDataSourceImpl(getIt<ApiClient>()));
+    getIt.registerLazySingleton<TaskRepository>(() => TaskRepositoryImpl(
+          remote: getIt<TaskRemoteDataSource>(),
+          local: getIt<TaskLocalDataSource>(),
+        ));
+
+    getIt.registerLazySingleton<GetTasksUsecase>(() => GetTasksUsecase(getIt<TaskRepository>()));
+    getIt.registerLazySingleton<UpdateTaskUsecase>(() => UpdateTaskUsecase(getIt<TaskRepository>()));
+    getIt.registerLazySingleton<SyncTasksUsecase>(() => SyncTasksUsecase(getIt<TaskRepository>()));
+
+    getIt.registerLazySingleton<TaskBloc>(() => TaskBloc(
+          getIt<GetTasksUsecase>(),
+          getIt<UpdateTaskUsecase>(),
+          getIt<SyncTasksUsecase>(),
+          getIt<ConnectivityService>(),
+        ));
   }
 }
