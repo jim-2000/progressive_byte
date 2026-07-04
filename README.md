@@ -54,8 +54,7 @@ FieldTrack helps field teams manage daily tasks and geofenced locations. Employe
 
 ## Download APK
 
-> _Add your release APK link here_
-
+>  [![Download APK](https://img.shields.io/badge/Download-APK-blue?style=for-the-badge&logo=android)](https://drive.google.com/drive/folders/1Dzxy8Jg3b-KmgqtYGqgIFkzdiE6zRlK5?usp=sharing)
 ---
 
 ## Project Architecture
